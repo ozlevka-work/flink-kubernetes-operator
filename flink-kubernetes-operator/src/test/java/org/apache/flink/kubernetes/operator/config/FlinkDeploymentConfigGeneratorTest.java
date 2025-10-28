@@ -73,9 +73,10 @@ public class FlinkDeploymentConfigGeneratorTest {
                                 : "default",
                         deployment.getMetadata().getName(),
                         deployment.getSpec(),
-                        new Configuration());
+                        new Configuration(true));
 
         flinkConfig.set(BlobServerOptions.PORT, String.valueOf(Constants.BLOB_SERVER_PORT));
+
 
         // Create pod template from deployment
         FlinkPod podTemplate = createPodTemplateFromDeployment(deployment);
@@ -94,8 +95,7 @@ public class FlinkDeploymentConfigGeneratorTest {
 
         // Build KubernetesJobManagerSpecification
         jmSpec =
-                StandaloneKubernetesJobManagerFactory.buildKubernetesJobManagerSpecification(
-                        podTemplate, jmParameters);
+                StandaloneKubernetesJobManagerFactory.buildKubernetesJobManagerSpecification(podTemplate, jmParameters);
     }
 
     private FlinkPod createPodTemplateFromDeployment(FlinkDeployment deployment) {
